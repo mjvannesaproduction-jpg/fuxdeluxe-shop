@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070707">
+<title>FUXDELUXE SHOP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+:root{--bg:#070707;--panel:rgba(255,255,255,.055);--white:#fff;--muted:#999;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.04);--radius:22px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Montserrat",Arial,sans-serif!important;text-transform:uppercase}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -8%,#343434 0%,#171717 24%,transparent 58%),radial-gradient(ellipse at 8% 45%,rgba(255,255,255,.075),transparent 32%),radial-gradient(ellipse at 92% 70%,rgba(180,180,180,.07),transparent 30%),#070707;color:#fff;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.65;box-shadow:0 0 8px 2px rgba(255,255,255,.7);animation:falling linear infinite}
+.star.big{width:3px;height:3px;box-shadow:0 0 13px 3px rgba(255,255,255,.8)}
+@keyframes falling{from{transform:translate3d(0,-30px,0);opacity:0}12%{opacity:.85}85%{opacity:.55}to{transform:translate3d(70px,110vh,0);opacity:0}}
+.ambient{position:fixed;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.055),transparent 35%);animation:ambient 8s ease-in-out infinite alternate}
+@keyframes ambient{from{opacity:.35;transform:scale(.95)}to{opacity:.9;transform:scale(1.08)}}
+.app{position:relative;z-index:1;width:min(1100px,calc(100% - 32px));margin:auto;padding:38px 0 90px}
+.top,.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.top{margin-bottom:34px}
+.brand{font-size:24px;letter-spacing:1px;font-weight:700}
+.brand small{display:block;margin-top:8px;color:var(--muted);font-size:10px;letter-spacing:2px}
+.version{color:#aaa;border:1px solid var(--line);background:var(--soft);padding:9px 13px;border-radius:30px;font-size:10px}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);box-shadow:inset 0 1px rgba(255,255,255,.09),0 15px 65px rgba(0,0,0,.28),0 0 35px rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.screen{display:none;animation:appear .45s ease both}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.auth-layout{max-width:520px;margin:55px auto;padding:35px}
+.eyebrow{color:#aaa;font-size:10px;letter-spacing:2px;margin-bottom:15px}
+h1{font-size:clamp(25px,5vw,36px);font-weight:600;line-height:1.3}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px}
+.btn{border:1px solid var(--line);border-radius:13px;min-height:46px;padding:0 18px;color:white;background:rgba(255,255,255,.07);transition:.25s;font-size:11px;letter-spacing:.5px}
+.btn:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);box-shadow:0 0 22px rgba(255,255,255,.12)}
+.btn.primary{color:#090909;background:white;border-color:white}.btn.primary:hover{background:#ddd}
+.btn.full{width:100%;margin-top:25px}.btn.danger{color:#ff9999;border-color:rgba(255,100,100,.25)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.field{margin-top:22px}.field label{display:block;color:#bbb;font-size:10px;margin-bottom:10px;letter-spacing:1px}
+.field input{width:100%;height:49px;padding:0 15px;color:white;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;outline:none;font-size:13px}
+.field input:focus{border-color:rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.07)}.field input::placeholder{color:#777}
+.auth-bottom{margin-top:25px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+.auth-bottom p{color:var(--muted);font-size:12px;margin-bottom:12px}
+.text-btn{color:white;background:none;border:none;text-decoration:underline;font-size:11px;opacity:.8}.text-btn:hover{opacity:1}
+.message{display:none;margin-top:16px;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}
+.message.error{display:block;color:#ffaaaa;background:rgba(255,70,70,.08);border:1px solid rgba(255,70,70,.2)}
+.message.success{display:block;color:#d8ffd8;background:rgba(80,255,130,.07);border:1px solid rgba(80,255,130,.2)}
+.home-layout{max-width:850px;margin:55px auto;padding:clamp(25px,5vw,42px)}
+.home-title{text-align:center}.home-title h1{font-size:clamp(30px,6vw,48px);letter-spacing:1px}.home-title .subtitle{max-width:540px;margin:13px auto 0}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:32px}
+.category{min-height:100px;padding:20px;text-align:left;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.045);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.25s}
+.category:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-3px);box-shadow:0 0 24px rgba(255,255,255,.07)}
+.category small{font-size:9px;color:#888;letter-spacing:1.5px}.category strong{font-size:13px;letter-spacing:.4px}
+.home-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:#777;font-size:9px;letter-spacing:1px}
+.home-footer button{color:#bbb;background:none;border:0;font-size:10px;text-decoration:underline}
+.dashboard-heading{margin-bottom:25px}.dashboard-heading h1{font-size:29px}.dashboard-heading p{color:var(--muted);font-size:12px;margin-top:10px}
+.dashboard-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+.dash-card{padding:24px}.dash-card h2{font-size:14px;margin-bottom:12px}.dash-card p{font-size:11px;color:var(--muted);line-height:1.8}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hidden{display:none!important}
+@media(max-width:650px){.app{padding:24px 0 55px}.top{margin-bottom:22px}.brand{font-size:20px}.auth-layout{margin:25px auto;padding:25px 20px}.home-layout{margin:25px auto;padding:24px 18px}.category-grid{grid-template-columns:1fr}.category{min-height:78px}.dashboard-grid{grid-template-columns:1fr}.home-footer{align-items:flex-start;flex-direction:column}.version{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div><div class="ambient" aria-hidden="true"></div>
+<div class="app">
+  <div class="top">
+    <div class="brand">FUXDELUXE<small>SHOP & ADMINISTRATION PORTAL</small></div>
+    <div class="version">V.1.0.0</div>
+  </div>
+
+  <section class="screen active" id="homeScreen">
+    <div class="panel home-layout">
+      <div class="home-title">
+        <div class="eyebrow">WELCOME TO FUXDELUXE</div>
+        <h1>FUXDELUXE SHOP</h1>
+        <p class="subtitle">EXPLORE OUR COLLECTIONS, CREATIONS, AND SERVICES.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category"><small>01 / COLLECTION</small><strong>MORPHS</strong></button>
+        <button class="category"><small>02 / COLLECTION</small><strong>UGC</strong></button>
+        <button class="category"><small>03 / COLLECTION</small><strong>STAGES</strong></button>
+        <button class="category"><small>04 / SERVICES</small><strong>COMMISSION (SAMPLES)</strong></button>
+        <button class="category"><small>05 / FREE ACCESS</small><strong>FREE (HEADMESH INSERT)</strong></button>
+      </div>
+      <div class="home-footer">
+        <span>© 2026 FUXDELUXE SHOP</span>
+        <button type="button" id="openAdmin">ADMINISTRATOR ACCESS ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="loginScreen">
+    <div class="panel auth-layout">
+      <div class="eyebrow">RESTRICTED AREA</div>
+      <h1>ADMINISTRATOR ACCESS.</h1>
+      <p class="subtitle">SIGN IN USING YOUR ADMINISTRATOR CREDENTIALS.</p>
+      <form id="loginForm">
+        <div class="field"><label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" placeholder="ENTER USERNAME" required></div>
+        <div class="field"><label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="ENTER PASSWORD" required></div>
+        <button class="btn primary full" type="submit" id="signInBtn">SIGN IN</button>
+        <div class="message" id="loginMessage" aria-live="polite"></div>
+      </form>
+      <div class="auth-bottom"><p>NOT AN ADMINISTRATOR?</p><button class="text-btn" type="button" id="backHome">BACK TO SHOP</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="dashboardScreen">
+    <div class="panel auth-layout" style="max-width:850px">
+      <div class="dashboard-top"><div class="eyebrow">FUXDELUXE / ADMINISTRATION</div><button class="btn danger" id="logoutBtn">LOG OUT</button></div>
+      <div class="dashboard-heading"><h1>DASHBOARD.</h1><p>WELCOME TO YOUR FUXDELUXE ADMINISTRATION PORTAL.</p></div>
+      <div class="dashboard-grid">
+        <div class="panel dash-card"><h2>SHOP MANAGEMENT</h2><p>YOUR ADMIN DASHBOARD IS CONNECTED. PRODUCT, CATEGORY, AND ORDER MANAGEMENT WILL BE ADDED IN THE NEXT DEVELOPMENT STEP.</p></div>
+        <div class="panel dash-card"><h2>ADMIN STATUS</h2><p id="adminStatus">AUTHENTICATED ADMINISTRATOR.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ADD YOUR CLOUDFLARE WORKER URL HERE IN THE NEXT STEP. */
+const API_BASE = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE".replace(/\/+$/, "");
+
+const screens = ["homeScreen","loginScreen","dashboardScreen"].map(id=>document.getElementById(id));
+function showScreen(id){screens.forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+function setMessage(text,type="error"){const el=document.getElementById("loginMessage");el.textContent=text;el.className="message "+type;}
+document.getElementById("openAdmin").addEventListener("click",()=>{setMessage("");showScreen("loginScreen");});
+document.getElementById("backHome").addEventListener("click",()=>showScreen("homeScreen"));
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(API_BASE.includes("PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE")){setMessage("CLOUDFLARE WORKER URL NOT CONNECTED YET. WE'LL SET THIS UP NEXT.");return;}
+  const button=document.getElementById("signInBtn");button.disabled=true;button.textContent="SIGNING IN...";
+  try{
+    const response=await fetch(API_BASE+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({username:document.getElementById("username").value.trim(),password:document.getElementById("password").value})});
+    const data=await response.json();
+    if(!response.ok||!data.success)throw new Error(data.message||"LOGIN FAILED. PLEASE CHECK YOUR CREDENTIALS.");
+    setMessage(data.message||"LOGIN SUCCESSFUL.","success");
+    showScreen("dashboardScreen");
+    document.getElementById("loginForm").reset();
+  }catch(error){setMessage(error.message||"CONNECTION ERROR. PLEASE TRY AGAIN.");}
+  finally{button.disabled=false;button.textContent="SIGN IN";}
+});
+
+async function checkSession(){
+  if(API_BASE.includes("PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE"))return;
+  try{const r=await fetch(API_BASE+"/api/me",{credentials:"include"});const data=await r.json();if(data.authenticated&&data.role==="admin")showScreen("dashboardScreen");}
+  catch(e){console.warn("SESSION CHECK FAILED",e);}
+}
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  try{if(!API_BASE.includes("PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE"))await fetch(API_BASE+"/api/logout",{method:"POST",credentials:"include"});}
+  catch(e){console.warn("LOGOUT REQUEST FAILED",e);}
+  showScreen("homeScreen");
+});
+(function createStars(){
+  const layer=document.getElementById("stars");
+  for(let i=0;i<75;i++){
+    const star=document.createElement("i");star.className="star"+(Math.random()>.86?" big":"");
+    star.style.left=(Math.random()*100)+"%";
+    star.style.animationDuration=(7+Math.random()*13)+"s";
+    star.style.animationDelay=(-Math.random()*20)+"s";
+    star.style.opacity=(.25+Math.random()*.65).toFixed(2);
+    layer.appendChild(star);
+  }
+})();
+checkSession();
+</script>
+</body>
+</html>
